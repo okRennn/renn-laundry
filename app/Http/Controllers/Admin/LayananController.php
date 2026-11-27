@@ -56,7 +56,7 @@ class LayananController extends Controller
     public function destroy(Layanan $layanan)
     {
         if ($layanan->detailTransaksis()->exists()) {
-            return back()>with('error', 'Layanan sudah dipakai, tidak bisa dihapus.');
+            return back()->with('error', 'Layanan sudah dipakai, tidak bisa dihapus.');
         }
         $layanan->delete();
 
